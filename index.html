@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Surprise</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+    <div id="loginOverlay" class="login-overlay">
+        <form id="loginForm" class="login-card" autocomplete="on">
+            <p class="login-kicker">A PRIVATE LITTLE SURPRISE</p>
+            <h1 class="login-title">Welcome <span>.</span></h1>
+            <p class="login-description">Enter your User ID and password to open the birthday memories.</p>
+
+            <label for="loginUserId">User ID</label>
+            <input id="loginUserId" name="username" type="text" placeholder="Enter User ID" autocomplete="username" required>
+
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" placeholder="Enter Password" autocomplete="current-password" required>
+
+            <button class="login-submit" type="submit">Unlock Surprise <span>→</span></button>
+            <p id="loginError" class="login-error" role="alert" aria-live="polite"></p>
+            <p class="login-footer">Made with memories &amp; love</p>
+        </form>
+    </div>
+
+    <div class="background-decoration"></div>
+
+    <!-- PAGE 1: ENVELOPE -->
+    <section id="openingPage" class="page active">
+        <div class="opening-content">
+
+            <p class="small-heading">A LITTLE SURPRISE FOR YOU</p>
+
+            <h1>
+                Hey Brother,
+                <br>
+                <span>Something is waiting...</span>
+            </h1>
+
+            <p class="opening-text">
+                A little collection of memories,
+                smiles and moments just for you.
+            </p>
+
+            <div class="envelope-container" id="envelope">
+                <div class="envelope">
+
+                    <div class="envelope-back"></div>
+
+                    <div class="letter">
+                        <p>OPEN ME</p>
+                    </div>
+
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap"></div>
+
+                    <!-- ONLY THE TAPE IS SCRATCHABLE -->
+                    <div class="tape-seal">
+                        <canvas id="scratchCanvas" aria-label="Scratch the tape"></canvas>
+                        <span class="tape-text">SCRATCH TO OPEN</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <p class="scratch-hint">
+                Scratch the little tape to reveal your surprise
+            </p>
+
+        </div>
+    </section>
+
+    <!-- PAGE 2: BIRTHDAY INTRO -->
+    <section id="birthdayIntroPage" class="page birthday-intro-page">
+        <div class="birthday-intro-content">
+
+            <p class="small-heading">TODAY IS ALL ABOUT YOU</p>
+
+            <h1 class="birthday-hero-title">
+                HAPPY BIRTHDAY
+                <span>SHIKHAR BROO</span>
+            </h1>
+
+            <div class="birthday-title-rule"></div>
+
+            <p class="birthday-intro-subtitle">
+                A little walk through our memories.
+            </p>
+
+            <button id="enterMemoriesBtn" class="final-page-btn" type="button">
+                Enter the memories
+            </button>
+
+        </div>
+    </section>
+
+    <!-- PAGE 3: MEMORY STORY -->
+    <section id="memoryPage" class="page">
+
+        <div class="memory-header">
+            <p class="small-heading">A COLLECTION OF MEMORIES</p>
+            <h1>20 moments, <span>one friendship.</span></h1>
+            <p class="memory-subtitle">
+                Every memory has its own little reveal. Tap, pull, lift or open to uncover it.
+            </p>
+        </div>
+
+        <div class="memory-flow" id="carouselTrack">
+
+            <!-- 01: DOORS -->
+            <article class="photo-slide left-slide" data-index="0">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-doors" data-reveal="doors">
+                        <div class="photo-placeholder"><span>01</span><p>Our first memory</p></div>
+                        <img src="photo1.jpeg" alt="Memory 1" loading="lazy">
+                        <div class="reveal-layer doors-layer" aria-hidden="true">
+                            <span class="door-panel door-left"></span>
+                            <span class="door-panel door-right"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Open the doors</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 01</p>
+                        <p class="memory-note-text">Some memories don't need a special occasion to become special.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 02: WINDOWS -->
+            <article class="photo-slide right-slide" data-index="1">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-window" data-reveal="window">
+                        <div class="photo-placeholder"><span>02</span><p>Unforgettable</p></div>
+                        <img src="photo2.jpeg" alt="Memory 2" loading="lazy">
+                        <div class="reveal-layer window-layer" aria-hidden="true">
+                            <span class="window-panel window-left"></span>
+                            <span class="window-panel window-right"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Slide the windows</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 02</p>
+                        <p class="memory-note-text">Proof that even the most random days can turn into the best stories.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 03: CURTAINS -->
+            <article class="photo-slide left-slide" data-index="2">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-curtain" data-reveal="curtain">
+                        <div class="photo-placeholder"><span>03</span><p>Good old days</p></div>
+                        <img src="photo3.jpeg" alt="Memory 3" loading="lazy">
+                        <div class="reveal-layer curtain-layer" aria-hidden="true">
+                            <span class="curtain-panel curtain-left"></span>
+                            <span class="curtain-panel curtain-right"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Draw the curtains</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 03</p>
+                        <p class="memory-note-text">A little reminder of all the laughs we've collected.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 04: POLAROID -->
+            <article class="photo-slide right-slide" data-index="3">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-polaroid" data-reveal="polaroid">
+                        <div class="photo-placeholder"><span>04</span><p>Best moments</p></div>
+                        <img src="photo4.jpeg" alt="Memory 4" loading="lazy">
+                        <div class="reveal-layer polaroid-layer" aria-hidden="true">
+                            <span class="photo-lift"></span>
+                            <span class="photo-corner"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Lift the photo</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 04</p>
+                        <p class="memory-note-text">Some moments are ordinary. The people make them unforgettable.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 05: FILM STRIP -->
+            <article class="photo-slide left-slide" data-index="4">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-film" data-reveal="film">
+                        <div class="photo-placeholder"><span>05</span><p>Crazy memories</p></div>
+                        <img src="photo5.jpeg" alt="Memory 5" loading="lazy">
+                        <div class="reveal-layer film-layer" aria-hidden="true">
+                            <span class="film-mask film-top"></span>
+                            <span class="film-mask film-bottom"></span>
+                            <span class="film-edge film-edge-left"></span>
+                            <span class="film-edge film-edge-right"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Pull the film strip</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 05</p>
+                        <p class="memory-note-text">One frame, a hundred memories attached to it.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 06: GIFT WRAP -->
+            <article class="photo-slide right-slide" data-index="5">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-gift" data-reveal="gift">
+                        <div class="photo-placeholder"><span>06</span><p>Just us</p></div>
+                        <img src="photo6.jpeg" alt="Memory 6" loading="lazy">
+                        <div class="reveal-layer gift-layer" aria-hidden="true">
+                            <span class="gift-wrap"></span>
+                            <span class="gift-ribbon ribbon-vertical"></span>
+                            <span class="gift-ribbon ribbon-horizontal"></span>
+                            <span class="gift-bow"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Untie the ribbon</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 06</p>
+                        <p class="memory-note-text">The kind of chaos that somehow always becomes a good memory.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 07: BLINDS -->
+            <article class="photo-slide left-slide" data-index="6">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-blinds" data-reveal="blinds">
+                        <div class="photo-placeholder"><span>07</span><p>Little adventures</p></div>
+                        <img src="photo7.jpeg" alt="Memory 7" loading="lazy">
+                        <div class="reveal-layer blinds-layer" aria-hidden="true">
+                            <span class="blind-slat"></span><span class="blind-slat"></span>
+                            <span class="blind-slat"></span><span class="blind-slat"></span>
+                            <span class="blind-slat"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Raise the blinds</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 07</p>
+                        <p class="memory-note-text">More than a picture — just another reason to be grateful for this friendship.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 08: SPOTLIGHT -->
+            <article class="photo-slide right-slide" data-index="7">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-spotlight" data-reveal="spotlight">
+                        <div class="photo-placeholder"><span>08</span><p>A hidden memory</p></div>
+                        <img src="photo8.jpeg" alt="Memory 8" loading="lazy">
+                        <div class="reveal-layer spotlight-layer" aria-hidden="true">
+                            <span class="spotlight-cover"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Reveal the spotlight</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 08</p>
+                        <p class="memory-note-text">A memory worth uncovering. Scratch, slide, and reveal the moment.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 09: PUZZLE -->
+            <article class="photo-slide left-slide" data-index="8">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-puzzle" data-reveal="puzzle">
+                        <div class="photo-placeholder"><span>09</span><p>Our little world</p></div>
+                        <img src="photo9.jpeg" alt="Memory 9" loading="lazy">
+                        <div class="reveal-layer puzzle-layer" aria-hidden="true">
+                            <span class="puzzle-piece piece-one"></span>
+                            <span class="puzzle-piece piece-two"></span>
+                            <span class="puzzle-piece piece-three"></span>
+                            <span class="puzzle-piece piece-four"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Solve the little puzzle</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 09</p>
+                        <p class="memory-note-text">Here's to the moments that make absolutely no sense to anyone else.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 10: POSTCARD -->
+            <article class="photo-slide right-slide" data-index="9">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-postcard" data-reveal="postcard">
+                        <div class="photo-placeholder"><span>10</span><p>Forever memories</p></div>
+                        <img src="photo10.jpeg" alt="Memory 10" loading="lazy">
+                        <div class="reveal-layer postcard-layer" aria-hidden="true">
+                            <span class="postcard-flap"></span>
+                            <span class="postcard-stamp"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Open the postcard</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 10</p>
+                        <p class="memory-note-text">Some days pass. Some memories stay.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 11: DOORS -->
+            <article class="photo-slide left-slide" data-index="10">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-doors" data-reveal="doors">
+                        <div class="photo-placeholder"><span>11</span><p>Random moments</p></div>
+                        <img src="photo11.jpeg" alt="Memory 11" loading="lazy">
+                        <div class="reveal-layer doors-layer" aria-hidden="true">
+                            <span class="door-panel door-left"></span><span class="door-panel door-right"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Open the doors</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 11</p>
+                        <p class="memory-note-text">Never running out of things to laugh about.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 12: WINDOWS -->
+            <article class="photo-slide right-slide" data-index="11">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-window" data-reveal="window">
+                        <div class="photo-placeholder"><span>12</span><p>Best company</p></div>
+                        <img src="photo12.jpeg" alt="Memory 12" loading="lazy">
+                        <div class="reveal-layer window-layer" aria-hidden="true">
+                            <span class="window-panel window-left"></span><span class="window-panel window-right"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Slide the windows</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 12</p>
+                        <p class="memory-note-text">A collection of moments I'd happily relive.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 13: CURTAINS -->
+            <article class="photo-slide left-slide" data-index="12">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-curtain" data-reveal="curtain">
+                        <div class="photo-placeholder"><span>13</span><p>Special days</p></div>
+                        <img src="photo13.jpeg" alt="Memory 13" loading="lazy">
+                        <div class="reveal-layer curtain-layer" aria-hidden="true">
+                            <span class="curtain-panel curtain-left"></span><span class="curtain-panel curtain-right"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Draw the curtains</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 13</p>
+                        <p class="memory-note-text">The little things are usually the big things.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 14: POLAROID -->
+            <article class="photo-slide right-slide" data-index="13">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-polaroid" data-reveal="polaroid">
+                        <div class="photo-placeholder"><span>14</span><p>Always together</p></div>
+                        <img src="photo14.jpeg" alt="Memory 14" loading="lazy">
+                        <div class="reveal-layer polaroid-layer" aria-hidden="true">
+                            <span class="photo-lift"></span><span class="photo-corner"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Lift the photo</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 14</p>
+                        <p class="memory-note-text">And somehow, there's always another story to tell.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 15: FILM STRIP -->
+            <article class="photo-slide left-slide" data-index="14">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-film" data-reveal="film">
+                        <div class="photo-placeholder"><span>15</span><p>More adventures</p></div>
+                        <img src="photo15.jpeg" alt="Memory 15" loading="lazy">
+                        <div class="reveal-layer film-layer" aria-hidden="true">
+                            <span class="film-mask film-top"></span><span class="film-mask film-bottom"></span>
+                            <span class="film-edge film-edge-left"></span><span class="film-edge film-edge-right"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Pull the film strip</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 15</p>
+                        <p class="memory-note-text">To all the adventures that became unforgettable.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 16: GIFT WRAP -->
+            <article class="photo-slide right-slide" data-index="15">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-gift" data-reveal="gift">
+                        <div class="photo-placeholder"><span>16</span><p>The good times</p></div>
+                        <img src="photo16.jpeg" alt="Memory 16" loading="lazy">
+                        <div class="reveal-layer gift-layer" aria-hidden="true">
+                            <span class="gift-wrap"></span>
+                            <span class="gift-ribbon ribbon-vertical"></span>
+                            <span class="gift-ribbon ribbon-horizontal"></span>
+                            <span class="gift-bow"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Untie the ribbon</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 16</p>
+                        <p class="memory-note-text">Some friendships make ordinary days feel legendary.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 17: BLINDS -->
+            <article class="photo-slide left-slide" data-index="16">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-blinds" data-reveal="blinds">
+                        <div class="photo-placeholder"><span>17</span><p>Snapshots</p></div>
+                        <img src="photo17.jpeg" alt="Memory 17" loading="lazy">
+                        <div class="reveal-layer blinds-layer" aria-hidden="true">
+                            <span class="blind-slat"></span><span class="blind-slat"></span>
+                            <span class="blind-slat"></span><span class="blind-slat"></span>
+                            <span class="blind-slat"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Raise the blinds</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 17</p>
+                        <p class="memory-note-text">A snapshot of the good times we've had.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 18: SPOTLIGHT -->
+            <article class="photo-slide right-slide" data-index="17">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-spotlight" data-reveal="spotlight">
+                        <div class="photo-placeholder"><span>18</span><p>Inside jokes</p></div>
+                        <img src="photo18.jpeg" alt="Memory 18" loading="lazy">
+                        <div class="reveal-layer spotlight-layer" aria-hidden="true">
+                            <span class="spotlight-cover"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Reveal the spotlight</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 18</p>
+                        <p class="memory-note-text">Here's to the jokes only we understand.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 19: PUZZLE -->
+            <article class="photo-slide left-slide" data-index="18">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-puzzle" data-reveal="puzzle">
+                        <div class="photo-placeholder"><span>19</span><p>Another chapter</p></div>
+                        <img src="photo19.jpeg" alt="Memory 19" loading="lazy">
+                        <div class="reveal-layer puzzle-layer" aria-hidden="true">
+                            <span class="puzzle-piece piece-one"></span><span class="puzzle-piece piece-two"></span>
+                            <span class="puzzle-piece piece-three"></span><span class="puzzle-piece piece-four"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Solve the little puzzle</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 19</p>
+                        <p class="memory-note-text">One more memory for the collection.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 20: POSTCARD -->
+            <article class="photo-slide right-slide" data-index="19">
+                <div class="photo-card">
+                    <div class="photo-frame reveal-scene reveal-postcard" data-reveal="postcard">
+                        <div class="photo-placeholder"><span>20</span><p>To many more</p></div>
+                        <img src="photo20.jpeg" alt="Memory 20" loading="lazy">
+                        <div class="reveal-layer postcard-layer" aria-hidden="true">
+                            <span class="postcard-flap"></span><span class="postcard-stamp"></span>
+                        </div>
+                        <button class="reveal-trigger" type="button" aria-expanded="false">Open the postcard</button>
+                    </div>
+                    <div class="memory-note">
+                        <p class="memory-note-label">MEMORY NO. 20</p>
+                        <p class="memory-note-text">And the best part? There are more memories still to come.</p>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="carousel-controls" aria-label="Memory progress">
+            <span id="slideCounter">01 / 20</span>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+        <p class="swipe-hint">Scroll to explore all 20 memories</p>
+
+        <button class="final-page-btn" id="showFinalBtn" type="button">
+            One Last Surprise
+        </button>
+
+    </section>
+
+    <!-- PAGE 4: FINAL PHOTO + MESSAGE -->
+    <section id="finalPage" class="page">
+
+        <div class="final-content">
+
+            <p class="small-heading">AND THIS IS JUST THE BEGINNING</p>
+
+            <h1>
+                One last memory,
+                <br>
+                <span>just for you.</span>
+            </h1>
+
+            <!-- 21ST PHOTO: 720 x 1280 -->
+            <div class="photo-collage final-single-photo">
+                <img
+                    src="photo21.jpeg"
+                    alt="One last birthday memory"
+                    width="720"
+                    height="1280"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="birthday-message">
+
+                <p class="message-label">A LITTLE NOTE FOR YOU</p>
+
+                <h2>To my favourite human,</h2>
+
+                <p>
+                    Life is full of random moments, unexpected laughs
+                    and beautiful memories. And I'm genuinely lucky
+                    to have a friend like you to share them with.
+                    Thank you for being you, for all the crazy memories
+                    and for making ordinary days special.
+                </p>
+
+                <p>
+                    May this year bring you endless happiness,
+                    success, laughter and everything your heart wishes for.
+                    Never stop being the amazing person you are.
+                </p>
+
+                <h3>Happy Birthday once again!</h3>
+
+                <p class="signature">
+                    With lots of love,<br>
+                    Your Broski<br>
+                    -somesh
+                </p>
+
+            </div>
+
+            <button class="replay-btn" id="replayBtn">
+                ↻ Relive the memories
+            </button>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
